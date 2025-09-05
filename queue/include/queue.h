@@ -1,12 +1,12 @@
 #pragma once
 
-#include "node.h"
+#include "queue_node.h"
 
-#include <unistd.h>
+#include <stddef.h>
 
 typedef struct queue {
-    node *head;
-    node *tail;
+    queue_node *head;
+    queue_node *tail;
     size_t size;
 } queue;
 

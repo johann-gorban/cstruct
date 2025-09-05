@@ -1,11 +1,11 @@
 #pragma once
 
-#include "node.h"
+#include "list_node.h"
 
-#include <unitypes.h>
+#include <stddef.h>
 
 struct list {
-    struct node *head;
+    struct list_node *head;
     size_t size;
 };
 

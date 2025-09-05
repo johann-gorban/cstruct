@@ -1,9 +1,9 @@
-#include "node.h"
+#include "queue_node.h"
 #include "errors.h"
 
 #include <stdlib.h>
 
-int node_init(node *restrict n, const void *restrict data) {
+int queue_node_init(queue_node *restrict n, const void *restrict data) {
     int status = OK;
     if (n == NULL) {
         status = NULLPTR_GIVEN;
@@ -16,16 +16,16 @@ int node_init(node *restrict n, const void *restrict data) {
     return status;
 }
 
-node *node_create(const void *data) {
-    node *n = (node *) malloc(sizeof(node));
+queue_node *queue_node_create(const void *data) {
+    queue_node *n = (queue_node *) malloc(sizeof(queue_node));
     if (n) {
-        node_init(n, data);
+        queue_node_init(n, data);
     }
 
     return n;
 }
 
-int node_free(node *n) {
+int queue_node_free(queue_node *n) {
     int status = OK;
 
     if (n == NULL) {
@@ -33,7 +33,7 @@ int node_free(node *n) {
     }
 
     if (n->next) {
-        node_free(n->next);
+        queue_node_free(n->next);
     }
 
     free(n);

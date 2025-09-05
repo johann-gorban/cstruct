@@ -24,7 +24,7 @@ int queue_free(queue *q) {
         return status;
     }
 
-    status = node_free(q->tail);
+    status = queue_node_free(q->tail);
     if (status == OK) {
         q->head = NULL;
         q->tail = NULL;
@@ -41,7 +41,7 @@ int queue_push(queue *restrict q, const void *restrict data) {
         return status;
     }
 
-    node *n = node_create(data);
+    queue_node *n = queue_node_create(data);
     if (n == NULL) {
         status = ALLOCATION_ERROR;
         return status;
@@ -65,7 +65,7 @@ void *queue_pop(queue *q) {
         return result;
     }
 
-    node *current = q->tail;
+    queue_node *current = q->tail;
     while (current->next != NULL && current->next != q->head) {
         current = current->next;
     }

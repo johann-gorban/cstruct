@@ -1,9 +1,9 @@
-#include "node.h"
+#include "tree_node.h"
 #include "errors.h"
 
 #include <stdlib.h>
 
-int node_init(node *restrict n, const void *restrict data) {
+int tree_node_init(tree_node *restrict n, const void *restrict data) {
     int status = OK;
     
     if (n == NULL) {
@@ -18,7 +18,7 @@ int node_init(node *restrict n, const void *restrict data) {
     return status;
 }
 
-int node_free(node *n) {
+int tree_node_free(tree_node *n) {
     int status = OK;
     
     if (n == NULL) {
@@ -26,10 +26,10 @@ int node_free(node *n) {
     }
 
     if (n->left) {
-        node_free(n->left);
+        tree_node_free(n->left);
     }
     if (n->right) {
-        node_free(n->right);
+        tree_node_free(n->right);
     }
 
     free(n);
@@ -37,11 +37,11 @@ int node_free(node *n) {
     return status;
 }
 
-node *node_create(const void *data) {
-    node *n = (node *) malloc(sizeof(node));
+tree_node *tree_node_create(const void *data) {
+    tree_node *n = (tree_node *) malloc(sizeof(tree_node));
     
     if (n != NULL) {
-        node_init(n, data);
+        tree_node_init(n, data);
     }
 
     return n;

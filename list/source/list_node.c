@@ -1,10 +1,10 @@
-#include "node.h"
+#include "list_node.h"
 #include "errors.h"
 
 #include <stdlib.h>
-#include <unitypes.h>
+#include <stddef.h>
 
-int node_init(struct node *restrict n, const void *restrict data) {
+int list_node_init(struct list_node *restrict n, const void *restrict data) {
     int status = OK;
 
     if (n == NULL) {
@@ -18,12 +18,12 @@ int node_init(struct node *restrict n, const void *restrict data) {
     return status;
 }
 
-int node_free(struct node *restrict n) {
+int list_node_free(struct list_node *restrict n) {
     int status = OK;
 
-    struct node *current = n;
+    struct list_node *current = n;
     while (current) {
-        struct node *next = current->next;
+        struct list_node *next = current->next;
 
         // free(current->data);
         free(current);

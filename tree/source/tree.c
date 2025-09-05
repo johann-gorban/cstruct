@@ -23,7 +23,7 @@ int tree_free(tree *t)  {
         status = NULLPTR_GIVEN;
         return status;
     }
-    node_free(t->root);
+    tree_node_free(t->root);
     t->root = NULL;
 }
 
@@ -34,14 +34,14 @@ int tree_insert(tree *restrict t, const void *restrict data, int (*cmp)(const vo
         return status;
     }
 
-    node *n = node_create(data);
+    tree_node *n = tree_node_create(data);
     if (n == NULL) {
         status = ALLOCATION_ERROR;
         return status;
     }
 
-    node *current = t->root;
-    node *parent = NULL;
+    tree_node *current = t->root;
+    tree_node *parent = NULL;
     while (current) {
         parent = current;
         if (cmp(current->data, data) > 0) {
@@ -76,7 +76,7 @@ size_t tree_size(const tree *t) {
     return t->size;
 }
 
-const node *tree_BFS(const tree *restrict t, const void *restrict data, int (*cmp)(const void *, const void *)) {
+const tree_node *tree_BFS(const tree *restrict t, const void *restrict data, int (*cmp)(const void *, const void *)) {
     if (t == NULL || t->root == NULL) {
         return NULL;
     }
@@ -86,7 +86,7 @@ const node *tree_BFS(const tree *restrict t, const void *restrict data, int (*cm
     queue_push(&q, t->root);
 
     while (!queue_is_empty(&q)) {
-        node *current = queue_pop(&q);
+        tree_node *current = queue_pop(&q);
         if (cmp(current->data, data) == 0) {
             queue_free(&q);
             return current;
@@ -104,9 +104,9 @@ const node *tree_BFS(const tree *restrict t, const void *restrict data, int (*cm
     return NULL;
 }
 
-static const node *dfs_recursive(const node *current, const void *data, int (*cmp)(const void *, const void *));
+static const tree_node *dfs_recursive(const tree_node *current, const void *data, int (*cmp)(const void *, const void *));
 
-const node *tree_DFS(const tree *restrict t, const void *restrict data, int (*cmp)(const void *, const void *)) {
+const tree_node *tree_DFS(const tree *restrict t, const void *restrict data, int (*cmp)(const void *, const void *)) {
     if (t == NULL || t->root == NULL) {
         return NULL;
     }
@@ -114,7 +114,7 @@ const node *tree_DFS(const tree *restrict t, const void *restrict data, int (*cm
     return dfs_recursive(t->root, data, cmp);
 }
 
-const node *dfs_recursive(const node *current, const void *data, int (*cmp)(const void *, const void *)) {
+const tree_node *dfs_recursive(const tree_node *current, const void *data, int (*cmp)(const void *, const void *)) {
     if (current == NULL) {
         return NULL;
     }
@@ -123,7 +123,7 @@ const node *dfs_recursive(const node *current, const void *data, int (*cmp)(cons
         return current;
     }
 
-    const node *left_result = dfs_recursive(current->left, data, cmp);
+    const tree_node *left_result = dfs_recursive(current->left, data, cmp);
     if (left_result != NULL) {
         return left_result;
     }

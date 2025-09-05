@@ -7,13 +7,8 @@ file(GLOB SOURCES
     ${CMAKE_CURRENT_SOURCE_DIR}/source/*.c
 )
 
-file(GLOB HEADERS
-    ${CMAKE_CURRENT_SOURCE_DIR}/include/*.h
-)
-
-add_executable(cstack
+add_library(cstack STATIC
     ${SOURCES}
-    ${HEADERS}
 )
 
 target_include_directories(cstack

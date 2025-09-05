@@ -24,21 +24,21 @@ int list_push_back(struct list *restrict l, void *restrict data) {
         return status;
     }
 
-    // Allocate and init node
-    struct node *n = (struct node *) malloc(sizeof(struct node));
+    // Allocate and init struct list_node
+    struct list_node *n = (struct list_node *) malloc(sizeof(struct list_node));
     if (n == NULL) {
         status = ALLOCATION_ERROR;
         return status;
     }
 
-    node_init(n, data);
+    list_node_init(n, data);
     
     if (l->head == NULL) {
         l->head = n;
     }
     else {
         // Iterate to last element
-        struct node *current = l->head;
+        struct list_node *current = l->head;
         while (current->next) {
             current = current->next;
         }
@@ -64,14 +64,14 @@ int list_push_front(struct list *restrict l, void *restrict data) {
         return status;
     }
 
-    // Allocate and init node
-    struct node *n = (struct node *) malloc(sizeof(struct node));
+    // Allocate and init struct list_node
+    struct list_node *n = (struct list_node *) malloc(sizeof(struct list_node));
     if (n == NULL) {
         status = ALLOCATION_ERROR;
         return status;
     }
 
-    node_init(n, data);
+    list_node_init(n, data);
 
     // If the list has no elements
     if (l->head == NULL) {
@@ -90,13 +90,13 @@ int list_push_front(struct list *restrict l, void *restrict data) {
 }
 
 void *list_get(struct list *l, size_t index) {
-    struct node *result = NULL;
+    struct list_node *result = NULL;
     if (l == NULL) {
         return result;
     }
 
     size_t counter = 0;
-    struct node *current = l->head;
+    struct list_node *current = l->head;
     while (current) {
         if (index == counter) {
             result = current;
@@ -114,12 +114,12 @@ void *list_head(struct list *l) {
 }
 
 void *list_tail(struct list *l) {
-    struct node *result = NULL;
+    struct list_node *result = NULL;
     if (l == NULL || list_empty(l) == TRUE) {
         return result;
     }
 
-    struct node *current = l->head;
+    struct list_node *current = l->head;
     while (current->next) {
         current = current->next;
     }
@@ -145,7 +145,7 @@ int list_free(struct list *l) {
         return status;
     }
 
-    status = node_free(l->head);
+    status = list_node_free(l->head);
     
     l->head = NULL;
     l->size = 0;
@@ -156,9 +156,9 @@ int list_free(struct list *l) {
 int list_free_deep(struct list *l, void (*free_func)(void *)) {
     int status = OK;
 
-    node *current = l->head;
+    struct list_node *current = l->head;
     while (current) {
-        node *next = current->next;
+        struct list_node *next = current->next;
         if (free_func && current->data) {
             free_func(current->data);
         }

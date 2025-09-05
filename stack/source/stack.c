@@ -24,7 +24,7 @@ int stack_free(struct stack *s) {
         return status;
     }
 
-    node_free(s->top);
+    stack_node_free(s->top);
 
     s->top = NULL;
     s->size = 0;
@@ -32,7 +32,7 @@ int stack_free(struct stack *s) {
     return status;
 }
 
-struct node *stack_peek(const struct stack *s) {
+struct stack_node *stack_peek(const struct stack *s) {
     if (s == NULL) {
         return NULL;
     }
@@ -40,8 +40,8 @@ struct node *stack_peek(const struct stack *s) {
     return s->top;
 }
 
-struct node *stack_pop(struct stack *s) {
-    struct node *result = NULL;
+struct stack_node *stack_pop(struct stack *s) {
+    struct stack_node *result = NULL;
     if (s == NULL) {
         return result;
     }
@@ -63,13 +63,13 @@ int stack_push(struct stack *restrict s, const void *restrict data) {
         return status;
     }
 
-    struct node *n = (struct node *) malloc(sizeof(struct node));
+    struct stack_node *n = (struct stack_node *) malloc(sizeof(struct stack_node));
     if (n == NULL) {
         status = ALLOCATION_ERROR;
         return status;
     }
 
-    node_init(n, data);
+    stack_node_init(n, data);
 
     n->next = s->top;
     s->top = n;
